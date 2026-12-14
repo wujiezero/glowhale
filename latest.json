@@ -1,5 +1,5 @@
 {
-  "latest": "1.6",
-  "url": "https://github.com/wujiezero/godzilla-lab/releases/tag/v1.6",
-  "notes": "引擎按需自动启动；对话里直接建生图 / 视频 / 配音任务；能选 oMLX 里所有通用 LLM；配套 iPhone 局域网直连、灵动岛和完成提醒。"
+  "latest": "1.7",
+  "url": "https://github.com/wujiezero/godzilla-lab/releases/tag/v1.7",
+  "notes": "对话里直接看、播放、另存生成的图 / 视频 / 音频；工作台窄窗口适配和载入参数；任务中心分组与定位；侧边栏字体加大、全 app 字号统一。"
 }
