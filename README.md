@@ -1,4 +1,4 @@
-# Godzilla Lab · Mac 版
+# 光鲸 Glowhale · Mac 版
 
 一个跑在自己 Mac 上的 AI 创作工作台。
 
@@ -15,7 +15,9 @@
 
 所有模型都在你自己的机器上跑，不联网生成，也不上传任何东西。
 
-> 这个仓库只放 **Mac app 的发行版和使用说明**，没有源代码。下载在 [Releases](https://github.com/wujiezero/godzilla-lab/releases)。
+> 这个仓库只放 **Mac app 的发行版和使用说明**，没有源代码。下载在 [Releases](https://github.com/wujiezero/glowhale/releases)。
+
+> **2.0 起由 Godzilla Lab 改名为光鲸 Glowhale。** 已经在用旧版的，看下面的「从 Godzilla Lab 升级」。
 
 ## 长这样
 
@@ -56,8 +58,8 @@
 
 ## 安装
 
-1. 到 [Releases](https://github.com/wujiezero/godzilla-lab/releases) 下载最新的 `GodzillaLab-<版本>.zip`。
-2. 解压，把 **Godzilla Lab.app** 拖进「应用程序」文件夹。
+1. 到 [Releases](https://github.com/wujiezero/glowhale/releases) 下载最新的 `Glowhale-<版本>.zip`。
+2. 解压，把 **Glowhale.app** 拖进「应用程序」文件夹。
 3. 从「应用程序」打开它。App 已用开发者证书签名并通过 Apple 公证，不会出现「无法验证开发者」的提示。
 
 打开后，App 常驻在屏幕顶部的菜单栏；打开主窗口或引导窗口时 Dock 里才会出现图标。
@@ -75,7 +77,7 @@ FFmpeg、Git 等其他工具不用提前装，引导会在需要时安装。
 
 ## 第一次用
 
-第一次从「应用程序」打开时，引导窗口会自动出现；以后可以从菜单栏的 Godzilla Lab 图标 → **首次运行引导…** 再打开。
+第一次从「应用程序」打开时，引导窗口会自动出现；以后可以从菜单栏的 Glowhale 图标 → **首次运行引导…** 再打开。
 
 1. **开始准备。** 点「开始准备」后，App 会在这台 Mac 上建立运行环境（约 1～3 分钟，需要联网）。
    这一步不会下载模型，也不会安装任何功能。如果网络访问 GitHub、PyPI 较慢，可以先在「下载网络设置」里填一个临时代理，
@@ -111,20 +113,28 @@ iPhone App 目前还在内测阶段，暂未公开发布。
 
 | 内容 | 位置 |
 | :--- | :--- |
-| 作品、任务记录、设置、密钥 | `~/Library/Application Support/GodzillaLab/` |
-| 运行环境 | `~/Library/Application Support/GodzillaLab/runtime/` |
-| 日志 | `~/Library/Application Support/GodzillaLab/logs/` |
+| 作品、任务记录、设置、密钥 | `~/Library/Application Support/Glowhale/` |
+| 运行环境 | `~/Library/Application Support/Glowhale/runtime/` |
+| 日志 | `~/Library/Application Support/Glowhale/logs/` |
 | 模型 | 引导「目录」一步里选的模型目录 |
 
 ## 升级和卸载
 
 **升级**：下载新版 zip，把「应用程序」里的旧 app 换掉再打开，作品和设置都在。有新版本时 app 会发通知提醒你，点一下就能打开下载页。
 
+**从 Godzilla Lab 升级**（1.9 及更早）：
+
+1. 等正在跑的任务结束，把 **Glowhale.app** 拖进「应用程序」并打开。它会退出旧版，自动把作品和设置搬过来。
+2. 系统会把它当成新 app，重新询问外置盘、通知、麦克风的权限，按需点「允许」。
+3. 确认作品和设置都在以后，把旧的 Godzilla Lab.app 删掉。不要再打开旧版，它会和新版抢同一个端口。
+
+搬迁后 `~/Library/Application Support/GodzillaLab` 会变成一个指向新目录的链接，是给旧路径兼容用的，占不了空间。
+
 **卸载**：
 
 1. 在菜单栏面板里把服务都停掉，再退出 app。也可以在「设置 → 通用」里打开「退出 app 时停止服务」，以后退出时会自动停。
-2. 把「应用程序」里的 Godzilla Lab.app 删掉。
-3. 数据也不想要的话，再删 `~/Library/Application Support/GodzillaLab/` 和你的模型目录。
+2. 把「应用程序」里的 Glowhale.app 删掉。
+3. 数据也不想要的话，再删 `~/Library/Application Support/Glowhale/` 和你的模型目录（从旧版升级来的，还有同一位置的 `GodzillaLab` 链接）。
 
 ## 遇到问题
 
@@ -148,17 +158,17 @@ iPhone App 目前还在内测阶段，暂未公开发布。
 其他说明：
 
 - 磁盘不够时，可以用引导窗口右上角的「清理…」删除不再使用的可选模型。由你自己指定的「已有模型」目录，清理时只解除关联，不会删除文件。
-- 问题仍未解决的，请到 [Issues](https://github.com/wujiezero/godzilla-lab/issues) 反馈，最好附上诊断包（主窗口「监控」页 → 导出诊断包）。
+- 问题仍未解决的，请到 [Issues](https://github.com/wujiezero/glowhale/issues) 反馈，最好附上诊断包（主窗口「监控」页 → 导出诊断包）。
   诊断包只包含机器型号、组件版本、检查结果和日志末尾几行，不含作品、任务和对话，密钥已经打码；
   日志里可能有你写过的提示词，发送前可以打开看一眼。提示卡上的「复制问题摘要」只包含错误代码和出错的步骤，不含路径和密钥。
 
 想确认下载的文件没被动过，可以对一下 Release 里附的 SHA-256：
 
 ```bash
-shasum -a 256 ~/Downloads/GodzillaLab-<版本>.zip
+shasum -a 256 ~/Downloads/Glowhale-<版本>.zip
 ```
 
-每个版本改了什么，写在对应的 [Release](https://github.com/wujiezero/godzilla-lab/releases) 里。
+每个版本改了什么，写在对应的 [Release](https://github.com/wujiezero/glowhale/releases) 里。
 
 ## 请我喝杯咖啡 ☕
 
